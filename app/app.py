@@ -4,7 +4,7 @@ from src.chatbot import UFix
 
 
 st.set_page_config(
-    page_title="uFix - UiTM IT Helpdesk",
+    page_title="UFix - UiTM IT Helpdesk",
     page_icon="💻",
     layout="centered"
 )
@@ -15,7 +15,7 @@ def load_chatbot():
     return UFix()
 
 
-st.title("uFix")
+st.title("UFix")
 st.caption("Your UiTM IT Helpdesk Assistant")
 
 st.info(
@@ -27,7 +27,7 @@ st.info(
 try:
     bot = load_chatbot()
 except Exception as e:
-    print(f"[uFix] Initialisation failed: {type(e).__name__}")
+    print(f"[UFix] Initialisation failed: {type(e).__name__}")
     st.error(
         "Unable to initialise the chatbot. "
         "Check the API configuration."
@@ -44,7 +44,7 @@ if "messages" not in st.session_state:
 if not st.session_state.messages:
     st.session_state.messages.append({
         "role": "assistant",
-        "content": "Hi! I'm **uFix**. How can I help you today?"
+        "content": "Hi! I'm **UFix**. How can I help you today?"
     })
 
 
@@ -75,7 +75,7 @@ for message in st.session_state.messages:
 
 
 # Accept user input
-user_question = st.chat_input("Ask uFix a question...")
+user_question = st.chat_input("Ask UFix a question...")
 
 
 if user_question and user_question.strip():
@@ -91,11 +91,11 @@ if user_question and user_question.strip():
     # Gen chatbot response
     with st.chat_message("assistant"):
         try:
-            with st.spinner("uFix is thinking..."):
+            with st.spinner("UFix is thinking..."):
                 reply = bot.chat(user_question)
 
         except Exception as e:
-            print(f"[uFix] Chat failed: {type(e).__name__}")
+            print(f"[UFix] Chat failed: {type(e).__name__}")
 
             reply = (
                 "Sorry, something went wrong while processing "
