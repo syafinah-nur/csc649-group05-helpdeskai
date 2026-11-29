@@ -1,18 +1,20 @@
 # UFix Custom Dataset
 
-## Dataset Overview
-The custom dataset contains 48 question-answer pairs covering IT helpdesk services for UiTM students and staff.
+# Dataset Overview
 
-## Dataset Structure
-- File: it_faq.csv
+The custom dataset has 48 question and answer pairs about IT helpdesk services for UiTM students and staff. It is the knowledge base for the UFix chatbot.
+
+# Dataset Structure
+
+- File: `it_faq.csv`
 - Format: CSV
-- Total Q&A pairs: 48
 - Columns:
-  - Question: A common IT question.
-  - Answer: The corresponding helpdesk answer.
+  - `Question`: a common IT helpdesk question.
+  - `Answer`: the matching helpdesk answer.
 
-## Domain Coverage
-- Campus Wi-Fi and network connection
+# Domain Coverage
+
+- Campus wifi and network
 - iStudent Portal and SIMS
 - UFUTURE
 - Google Workspace
@@ -25,69 +27,76 @@ The custom dataset contains 48 question-answer pairs covering IT helpdesk servic
 - Digital library and research tools
 - Basic computer troubleshooting
 
-## Data Sources
-- UiTM Jabatan Digital – FAQ
-  https://digital.uitm.edu.my/index.php/en/muat-turun/faq-spp
-- UiTM iCEPS – UFUTURE User Manual
-  https://iceps.uitm.edu.my/images/iceps/manual_guideline/manual_ufuture_2026_11092026.pdf
-- UiTM Student Portal – FAQ
-  https://simsweb.uitm.edu.my/SPORTAL_APP/SPORTAL_LOGIN/faqStudentPortal.pdf
-- UiTM Jabatan Digital – Recover Password (Student)
-  https://digital.uitm.edu.my/images/faq/recover_password_pelajar.pdf
-- UiTM Kad – UCMS Manual Guideline
-  https://kad.uitm.edu.my/docs/UCMS%20Manual%20Guideline.pdf
-- UiTM Jabatan Digital – Microsoft Azure FAQ
-  https://digital.uitm.edu.my/images/faq/MicrosoftAzure.pdf
-- UiTM Jabatan Digital – Google Workspace Manual
-  https://digital.uitm.edu.my/images/OnlineApps/MANUALGWorkspace.pdf
-- UiTM Jabatan Digital – Software FAQ
-  https://digital.uitm.edu.my/images/faq/faq_software2.pdf
-- UiTM Jabatan Digital – SIMS Password
-  https://digital.uitm.edu.my/images/faq/kata_laluan_sims.pdf
-- UiTM Jabatan Digital – SIMS Academic FAQ
-  https://digital.uitm.edu.my/images/faq/FAQ_SIMS_AKADEMIK.pdf
-- UiTM Jabatan Digital – How to Apply for a Cisco Webex Account
-  https://digital.uitm.edu.my/images/downloads/info_keeper/Pelbagai/HowToApplyCiscoWebexAccount.pdf
-- UiTM Jabatan Digital – Computer Problems FAQ
-  https://digital.uitm.edu.my/images/faq/FAQ_MasalahKomputer_Penyelesaiannya.pdf
+# Data Sources
 
-## Data Preparation
-- Collected IT questions and answers relevant to the selected domain.
-- Checked each entry for relevance to university IT support.
+The dataset was built from these official UiTM pages:
+
+1. UiTM Jabatan Digital FAQ
+   https://digital.uitm.edu.my/index.php/en/muat-turun/faq-spp
+2. UiTM iCEPS UFUTURE User Manual
+   https://iceps.uitm.edu.my/images/iceps/manual_guideline/manual_ufuture_2026_11092026.pdf
+3. UiTM Student Portal FAQ
+   https://simsweb.uitm.edu.my/SPORTAL_APP/SPORTAL_LOGIN/faqStudentPortal.pdf
+4. UiTM Jabatan Digital Recover Password (Student)
+   https://digital.uitm.edu.my/images/faq/recover_password_pelajar.pdf
+5. UiTM Kad UCMS Manual Guideline
+   https://kad.uitm.edu.my/docs/UCMS%20Manual%20Guideline.pdf
+6. UiTM Jabatan Digital Microsoft Azure FAQ
+   https://digital.uitm.edu.my/images/faq/MicrosoftAzure.pdf
+7. UiTM Jabatan Digital Google Workspace Manual
+   https://digital.uitm.edu.my/images/OnlineApps/MANUALGWorkspace.pdf
+8. UiTM Jabatan Digital Software FAQ
+   https://digital.uitm.edu.my/images/faq/faq_software2.pdf
+9. UiTM Jabatan Digital SIMS Password
+   https://digital.uitm.edu.my/images/faq/kata_laluan_sims.pdf
+10. UiTM Jabatan Digital SIMS Academic FAQ
+    https://digital.uitm.edu.my/images/faq/FAQ_SIMS_AKADEMIK.pdf
+11. UiTM Jabatan Digital Cisco Webex Account
+    https://digital.uitm.edu.my/images/downloads/info_keeper/Pelbagai/HowToApplyCiscoWebexAccount.pdf
+12. UiTM Jabatan Digital Computer Problems FAQ
+    https://digital.uitm.edu.my/images/faq/FAQ_MasalahKomputer_Penyelesaiannya.pdf
+
+# Data Preparation
+
+- Collected IT helpdesk questions and answers from official UiTM pages.
+- Checked each entry for relevance to the chosen domain.
 - Removed duplicates and unsuitable questions.
 - Fixed missing values and CSV formatting.
-- Refined selected FAQ questions to improve keyword matching.
+- Rewrote some FAQ questions to improve keyword matching.
 
-## Text Preprocessing
-The following preprocessing techniques are applied during retrieval:
+# Text Preprocessing
 
-- Lowercase conversion.
-- Unicode and punctuation normalisation.
-- Keyword and spelling variation normalisation.
-- Selected singular and plural word normalisation.
-- English stop-word filtering while retaining important negative words.
+These steps run during retrieval:
 
-These techniques are applied to both FAQ questions and user inputs without changing the original CSV content.
+- Convert to lowercase.
+- Normalise keyword and spelling variations.
+- Normalise selected singular and plural words.
+- Remove English stop words but keep important negative words.
 
-## Dataset Integration
-The dataset is loaded and validated using Pandas.
-TF-IDF converts the normalised FAQ questions into numerical vectors. Cosine similarity measures the relevance of each FAQ to the user's question.
-The chatbot ranks the matching FAQs and evaluates their similarity scores and ambiguity before deciding how to respond.
-For clear and relevant questions, the retrieved FAQ question and answer are injected into the Gemini prompt as custom knowledge.
-For broad or ambiguous questions, the chatbot suggests related questions directly from the dataset.
-If no sufficiently relevant FAQ is found, the chatbot returns a fallback response.
-If the Gemini API is unavailable, the chatbot returns the retrieved FAQ answer directly.
+These steps apply to both FAQ questions and user inputs. The original CSV stays the same.
 
-## Limitations
-- The dataset contains only 48 question-answer pairs.
-- The dataset does not cover every UiTM IT issue.
-- The questions are primarily written in English.
-- Information may become outdated when UiTM updates its systems or policies.
-- New questions and alternative wording may not match existing FAQ entries.
-- The dataset requires regular review and expansion.
+# Dataset Integration
 
-## Future Improvements
-- Expand the dataset to cover additional UiTM IT services.
-- Include more variations of commonly asked questions.
+The dataset is loaded and checked with Pandas. FAQ questions are turned into TF-IDF vectors, and cosine similarity measures how close each FAQ is to the user input.
+
+The closest FAQ entries are retrieved and added to the Gemini prompt as domain knowledge.
+
+For more detail on the retrieval pipeline and chatbot architecture, see the [main project README](../README.md).
+
+# Data Privacy
+
+The dataset holds general IT helpdesk information only. Personal information, student records, passwords, and other sensitive data must not be included.
+
+# Dataset Limitations
+
+- Covers only a small part of UiTM IT services.
+- Questions are mostly in English.
+- Information may become outdated when UiTM changes its systems or policies.
+- Different wording and abbreviations may not match existing FAQ entries.
+
+# Future Improvements
+
+- Expand the dataset to cover more UiTM IT services.
+- Add more wording variations for common questions.
 - Improve English and Malay language coverage.
-- Regularly verify FAQ answers against official UiTM sources.
+- Check and update FAQ answers against official UiTM sources regularly.
