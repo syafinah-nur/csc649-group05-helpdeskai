@@ -9,6 +9,7 @@ Project: Building a Domain-Specific Chatbot Using a Custom Dataset and an LLM
 
 - Member 1: [NUR SYAFINAH BINTI JOHARI], [syafinah-nur]
 - Member 2: [AMIRATUL NURHANANI BINTI REZUAN], [Hanani-Rezuan]
+- Member 3: [AINATUL AQILAH BINTI MOHD RASHID], [ainatulamr]
 
 # Problem Statement and Objectives
 
